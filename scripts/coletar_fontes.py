@@ -53,20 +53,32 @@ class Fonte:
     nivel: int = 1  # hierarquia de confiança do Attlas: 1 = canônica
     # Página cujas entradas datadas moram nela mesma, sem uma URL por matéria.
     changelog: bool = False
+    # Versão Markdown do changelog, que as docs modernas publicam para LLMs (acrescentar .md à
+    # URL). Lida antes do HTML: não depende de JavaScript nem de mudança de layout.
+    markdown: str | None = None
 
 
+# Endereços conferidos pela sondagem de 16/12/2026 (scripts/sondar_fontes.py), a partir do runner.
 FONTES = [
-    Fonte("Claude Platform", "https://platform.claude.com/docs/en/release-notes/overview", changelog=True),
-    Fonte("Anthropic", "https://www.anthropic.com/news", feed="https://www.anthropic.com/rss.xml", padrao=r"/news/"),
-    Fonte("Claude", "https://claude.com/blog", padrao=r"/blog/"),
+    Fonte("Claude Platform", "https://platform.claude.com/docs/en/release-notes/overview", changelog=True,
+          markdown="https://platform.claude.com/docs/en/release-notes/overview.md"),
+    # A Anthropic não publica feed (rss.xml responde 404): a listagem em HTML é o caminho.
+    Fonte("Anthropic", "https://www.anthropic.com/news", padrao=r"/news/"),
+    # O blog saiu de claude.com/blog (redireciona) para /resources/articles, agora com feed.
+    Fonte("Claude", "https://claude.com/resources/articles", feed="https://claude.com/resources/articles/rss.xml",
+          padrao=r"/resources/articles/"),
     Fonte("OpenAI", "https://openai.com/news/", feed="https://openai.com/news/rss.xml", padrao=r"/index/"),
-    Fonte("OpenAI Developers", "https://developers.openai.com/changelog/", changelog=True, padrao=r"/changelog/"),
+    # A página do changelog é montada no navegador; a versão .md traz as entradas.
+    Fonte("OpenAI Developers", "https://developers.openai.com/api/docs/changelog", changelog=True,
+          markdown="https://developers.openai.com/api/docs/changelog.md"),
     Fonte("Google AI", "https://blog.google/technology/ai/", feed="https://blog.google/technology/ai/rss/", padrao=r"/technology/ai/"),
-    Fonte("Google DeepMind", "https://deepmind.google/blog/", padrao=r"/blog/"),
-    Fonte("Gemini API", "https://ai.google.dev/gemini-api/docs/changelog", changelog=True),
+    Fonte("Google DeepMind", "https://deepmind.google/blog/", feed="https://deepmind.google/blog/rss.xml", padrao=r"/blog/"),
+    # ai.google.dev redireciona para o AI Studio, cujo HTML chega sem texto; o .md tem tudo.
+    Fonte("Gemini API", "https://aistudio.google.com/docs/changelog", changelog=True,
+          markdown="https://aistudio.google.com/docs/changelog.md"),
     Fonte("a16z", "https://a16z.com/news-content/", feed="https://a16z.com/feed/", nivel=4),
     Fonte("Y Combinator", "https://www.ycombinator.com/blog", feed="https://www.ycombinator.com/blog/rss", nivel=4),
-    Fonte("Sequoia", "https://www.sequoiacap.com/", nivel=4),
+    Fonte("Sequoia", "https://www.sequoiacap.com/stories/", feed="https://www.sequoiacap.com/feed/", nivel=4),
     Fonte("Hacker News", "https://news.ycombinator.com/", feed="https://news.ycombinator.com/rss", nivel=5),
 ]
 
@@ -194,7 +206,54 @@ def do_html(s: requests.Session, fonte: Fonte) -> list[Item]:
 
 MESES_EN = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6,
             "July": 7, "August": 8, "September": 9, "October": 10, "November": 11, "December": 12}
+NOMES_MES = {n: m for m, n in MESES_EN.items()}
 RE_DATA_EN = re.compile(r"(" + "|".join(MESES_EN) + r")\s+(\d{1,2}),\s+(20\d{2})")
+RE_DATA_ISO = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
+
+
+def data_de_titulo(texto: str) -> tuple[int, int, int] | None:
+    """Data de um título de changelog: 'December 15, 2026' ou '2026-12-15' (DeepSeek usa a segunda)."""
+    achado = RE_DATA_EN.search(texto)
+    if achado:
+        return int(achado.group(3)), MESES_EN[achado.group(1)], int(achado.group(2))
+    achado = RE_DATA_ISO.search(texto)
+    if achado and 1 <= int(achado.group(2)) <= 12:
+        return int(achado.group(1)), int(achado.group(2)), int(achado.group(3))
+    return None
+
+
+def titulo_changelog(fonte: Fonte, ano: int, mes: int, dia: int) -> str:
+    return f"{fonte.nome} — {NOMES_MES[mes]} {dia}, {ano}"
+
+
+def do_changelog_markdown(s: requests.Session, fonte: Fonte) -> list[Item]:
+    """
+    Lê a versão Markdown do changelog: cada título (## ou ###) com data abre uma entrada,
+    que vai até o próximo título do mesmo nível ou acima.
+    """
+    linhas = buscar(s, fonte.markdown).splitlines()
+    titulos = [(n, len(m.group(1)), m.group(2)) for n, l in enumerate(linhas)
+               if (m := re.match(r"^(#{2,4})\s+(.+?)\s*$", l))]
+    itens: list[Item] = []
+    for i, (n, nivel, texto) in enumerate(titulos):
+        data = data_de_titulo(texto)
+        if not data:
+            continue
+        fim = next((m for m, nv, _ in titulos[i + 1:] if nv <= nivel), len(linhas))
+        corpo = " ".join(l.strip() for l in linhas[n + 1:fim] if l.strip() and not l.startswith("<"))
+        # Link markdown vira só o texto; ênfase e código perdem a marcação.
+        corpo = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", corpo)
+        corpo = re.sub(r"[*_`]{1,3}", "", corpo).strip()
+        if not corpo:
+            continue
+        ancora = re.search(r"\{#([^}]+)\}", texto)
+        texto_limpo = re.sub(r"\s*\{#[^}]+\}", "", texto)
+        slug = ancora.group(1) if ancora else re.sub(r"[^a-z0-9]+", "-", texto_limpo.lower()).strip("-")
+        ano, mes, dia = data
+        itens.append(Item(fonte.nome, fonte.nivel, titulo_changelog(fonte, ano, mes, dia),
+                          f"{fonte.pagina}#{slug}", f"{ano}-{mes:02d}-{dia:02d}", corpo[:900],
+                          semImagemPropria=True))
+    return itens
 
 
 def do_changelog(s: requests.Session, fonte: Fonte) -> list[Item]:
@@ -203,16 +262,24 @@ def do_changelog(s: requests.Session, fonte: Fonte) -> list[Item]:
     página, como títulos seguidos do texto. Cada entrada vira um item, com âncora
     própria quando existe, para o link levar direto ao trecho certo.
     """
+    if fonte.markdown:
+        try:
+            itens = do_changelog_markdown(s, fonte)
+            if itens:
+                return itens
+        except Exception as e:
+            print(f"  aviso   {fonte.nome}: Markdown falhou ({type(e).__name__}), tentando o HTML", file=sys.stderr)
+
     sopa = BeautifulSoup(buscar(s, fonte.pagina), "html.parser")
     itens: list[Item] = []
 
     for titulo_no in sopa.find_all(["h2", "h3"]):
         texto = titulo_no.get_text(" ", strip=True)
-        achado = RE_DATA_EN.search(texto)
+        achado = data_de_titulo(texto)
         if not achado:
             continue
-        mes, dia, ano = achado.group(1), int(achado.group(2)), int(achado.group(3))
-        data = f"{ano}-{MESES_EN[mes]:02d}-{dia:02d}"
+        ano, mes, dia = achado
+        data = f"{ano}-{mes:02d}-{dia:02d}"
 
         corpo: list[str] = []
         for irmao in titulo_no.find_next_siblings():
@@ -228,7 +295,7 @@ def do_changelog(s: requests.Session, fonte: Fonte) -> list[Item]:
         link = fonte.pagina + (ancora if str(ancora).startswith("#") else f"#{ancora}" if ancora else "")
         resumo = " ".join(corpo)[:900] or None
         if resumo:
-            itens.append(Item(fonte.nome, fonte.nivel, f"{fonte.nome} — {mes} {dia}, {ano}",
+            itens.append(Item(fonte.nome, fonte.nivel, titulo_changelog(fonte, ano, mes, dia),
                               link, data, resumo, semImagemPropria=True))
     return itens
 
