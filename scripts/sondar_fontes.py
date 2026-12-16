@@ -43,7 +43,16 @@ AGENTES_LLM = ("Claude-User", "ChatGPT-User")
 # analise = especialista independente; mercado = dados e capital; pesquisa; comunidade; brasil.
 CANDIDATAS = [
     # ── Já no coletor: reconferir as que falharam na coleta de 15/12 ─────────────
-    ("Claude (blog)", "atual", "https://claude.com/blog", None),
+    ("Claude (blog)", "atual", "https://claude.com/resources/articles", "https://claude.com/resources/articles/rss.xml"),
+    ("Anthropic News", "atual", "https://www.anthropic.com/news", None),
+    ("Anthropic Engineering", "oficial", "https://www.anthropic.com/engineering", None),
+    ("Google DeepMind", "atual", "https://deepmind.google/blog/", "https://deepmind.google/blog/rss.xml"),
+    ("Sequoia", "atual", "https://www.sequoiacap.com/stories/", "https://www.sequoiacap.com/feed/"),
+    ("Status — Claude", "atual", "https://status.claude.com/", "https://status.claude.com/history.rss"),
+    ("Status — OpenAI", "atual", "https://status.openai.com/", "https://status.openai.com/feed.rss"),
+    ("Boris Cherny (blog)", "atual", "https://borischerny.com/", None),
+    ("Qwen (blog)", "oficial", "https://qwenlm.github.io/blog/", "https://qwenlm.github.io/blog/index.xml"),
+    ("Z.ai — release notes", "oficial", "https://docs.z.ai/release-notes/new-released", None),
     ("OpenAI Developers changelog", "atual", "https://developers.openai.com/changelog/", None),
     ("Gemini API changelog", "atual", "https://ai.google.dev/gemini-api/docs/changelog", None),
     ("OpenAI News", "atual", "https://openai.com/news/", "https://openai.com/news/rss.xml"),
@@ -65,9 +74,9 @@ CANDIDATAS = [
     ("AWS What's New", "oficial", "https://aws.amazon.com/new/", "https://aws.amazon.com/about-aws/whats-new/recent/feed/"),
     ("Apple Machine Learning Research", "oficial", "https://machinelearning.apple.com/", "https://machinelearning.apple.com/rss.xml"),
     ("Apple Newsroom", "oficial", "https://www.apple.com/newsroom/", "https://www.apple.com/newsroom/rss-feed.rss"),
-    ("Google Developers Blog", "oficial", "https://developers.googleblog.com/", None),
-    ("Google Research Blog", "oficial", "https://research.google/blog/", None),
-    ("Chrome for Developers", "oficial", "https://developer.chrome.com/blog", None),
+    ("Google Developers Blog", "oficial", "https://developers.googleblog.com/", "https://developers.googleblog.com/rss/"),
+    ("Google Research Blog", "oficial", "https://research.google/blog/", "https://research.google/blog/rss/"),
+    ("Chrome for Developers", "oficial", "https://developer.chrome.com/blog", "https://developer.chrome.com/static/blog/feed.xml"),
     ("GitHub Blog — IA & ML", "oficial", "https://github.blog/ai-and-ml/", "https://github.blog/ai-and-ml/feed/"),
     ("GitHub Changelog", "oficial", "https://github.blog/changelog/", "https://github.blog/changelog/feed/"),
     ("Vercel Blog", "oficial", "https://vercel.com/blog", "https://vercel.com/atom"),
@@ -113,6 +122,11 @@ CANDIDATAS = [
     ("SiliconANGLE — IA", "imprensa", "https://siliconangle.com/category/ai/", "https://siliconangle.com/category/ai/feed/"),
     ("Reuters — IA", "imprensa", "https://www.reuters.com/technology/artificial-intelligence/", None),
     ("CNBC — Tecnologia", "imprensa", "https://www.cnbc.com/technology/", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
+    ("AP News — IA", "imprensa", "https://apnews.com/hub/artificial-intelligence", None),
+    ("New York Times — Tecnologia", "imprensa", "https://www.nytimes.com/section/technology", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"),
+    ("Bloomberg — Tecnologia", "imprensa", "https://www.bloomberg.com/technology", "https://feeds.bloomberg.com/technology/news.rss"),
+    ("Fortune — IA", "imprensa", "https://fortune.com/section/artificial-intelligence/", "https://fortune.com/section/artificial-intelligence/feed/"),
+    ("The Information", "imprensa", "https://www.theinformation.com/", "https://www.theinformation.com/feed"),
     ("Axios — IA", "imprensa", "https://www.axios.com/technology/automation-and-ai", None),
     ("The New Stack — IA", "imprensa", "https://thenewstack.io/ai/", "https://thenewstack.io/feed/"),
 
@@ -128,7 +142,7 @@ CANDIDATAS = [
     ("Simon Willison", "analise", "https://simonwillison.net/", "https://simonwillison.net/atom/everything/"),
     ("Latent Space", "analise", "https://www.latent.space/", "https://www.latent.space/feed"),
     ("Interconnects (Nathan Lambert)", "analise", "https://www.interconnects.ai/", "https://www.interconnects.ai/feed"),
-    ("Import AI (Jack Clark)", "analise", "https://importai.substack.com/", "https://importai.substack.com/feed"),
+    ("Import AI (Jack Clark)", "analise", "https://jack-clark.net/", "https://jack-clark.net/feed/"),
     ("One Useful Thing (Ethan Mollick)", "analise", "https://www.oneusefulthing.org/", "https://www.oneusefulthing.org/feed"),
     ("The Batch (DeepLearning.AI)", "analise", "https://www.deeplearning.ai/the-batch/", None),
     ("Ahead of AI (Sebastian Raschka)", "analise", "https://magazine.sebastianraschka.com/", "https://magazine.sebastianraschka.com/feed"),
@@ -145,8 +159,8 @@ CANDIDATAS = [
 
     # ── Brasil ────────────────────────────────────────────────────────────────────
     ("Tecnoblog", "brasil", "https://tecnoblog.net/", "https://tecnoblog.net/feed/"),
-    ("Canaltech — IA", "brasil", "https://canaltech.com.br/inteligencia-artificial/", None),
-    ("Exame — IA", "brasil", "https://exame.com/inteligencia-artificial/", None),
+    ("Canaltech — IA", "brasil", "https://canaltech.com.br/inteligencia-artificial/", "https://canaltech.com.br/rss/inteligencia-artificial/"),
+    ("Exame — IA", "brasil", "https://exame.com/inteligencia-artificial/", "https://exame.com/inteligencia-artificial/feed/"),
     ("Olhar Digital", "brasil", "https://olhardigital.com.br/", "https://olhardigital.com.br/feed/"),
     ("Folha — Tec", "brasil", "https://www1.folha.uol.com.br/tec/", "https://feeds.folha.uol.com.br/tec/rss091.xml"),
     ("Núcleo Jornalismo", "brasil", "https://nucleo.jor.br/", "https://nucleo.jor.br/feed/"),
@@ -341,10 +355,47 @@ def sondar(c: tuple) -> Resultado:
     return res
 
 
+RE_DATA = re.compile(r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+                     r"\s+\d{1,2},\s+20\d{2}|20\d{2}-\d{2}-\d{2}")
+
+
+def diagnosticar(url: str) -> None:
+    """Mostra o que um cliente simples recebe de uma URL: serve para ajustar o parser do coletor."""
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+    r = get(s, url)
+    print(f"\n===== {url}")
+    if isinstance(r, str):
+        print(f"erro: {r}")
+        return
+    print(f"status {r.status_code} · final {r.url} · {r.headers.get('content-type')} · {len(r.content)} bytes")
+    if not r.ok:
+        return
+    sopa = BeautifulSoup(r.text, "html.parser")
+    for link in sopa.find_all("link", rel="alternate"):
+        print(f"alternate: {link.get('type')} {link.get('href')}")
+    print(f"palavras visíveis: {palavras_do_texto(r.text)}")
+    for nivel in ("h1", "h2", "h3", "h4"):
+        titulos = [t.get_text(" ", strip=True)[:90] for t in sopa.find_all(nivel)]
+        if titulos:
+            print(f"{nivel} ({len(titulos)}): {titulos[:8]}")
+    datas = RE_DATA.findall(r.text)
+    print(f"datas no HTML bruto ({len(datas)}): {list(dict.fromkeys(datas))[:10]}")
+    for tag in sopa(["script", "style", "noscript"]):
+        tag.decompose()
+    print("texto:", " ".join(sopa.get_text(" ", strip=True).split())[:1200])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", default="docs/memoria-editorial/sondagem-fontes.json")
+    ap.add_argument("--diagnosticar", nargs="+", metavar="URL", help="só mostra o que cada URL entrega e sai")
     args = ap.parse_args()
+
+    if args.diagnosticar:
+        for url in args.diagnosticar:
+            diagnosticar(url)
+        return 0
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         resultados = list(ex.map(sondar, CANDIDATAS))

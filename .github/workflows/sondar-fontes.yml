@@ -35,6 +35,19 @@ jobs:
       - name: Sondar
         run: python scripts/sondar_fontes.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Páginas em que o coletor não acha entradas: o log mostra o que o runner recebe.
+      - name: Diagnosticar changelogs
+        continue-on-error: true
+        run: |
+          python scripts/sondar_fontes.py --diagnosticar \
+            https://developers.openai.com/changelog/ \
+            https://ai.google.dev/gemini-api/docs/changelog \
+            https://ai.google.dev/gemini-api/docs/changelog.md.txt \
+            https://vercel.com/changelog \
+            https://blog.langchain.com/rss/ \
+            https://huggingface.co/api/daily_papers \
+            https://api-docs.deepseek.com/updates
+
       - name: Gravar resultado no branch
         run: |
           git config user.name 'github-actions[bot]'
