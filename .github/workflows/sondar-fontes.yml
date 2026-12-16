@@ -1,0 +1,44 @@
+name: Sondar fontes candidatas
+
+# Abre cada fonte candidata do Attlas a partir de um runner com internet aberta — o mesmo
+# tipo de máquina onde o coletor roda — e mede se ela serve: página, feed, recência,
+# texto no HTML, og:image e robots.txt para agentes de LLM. Não altera o coletor.
+# O resultado vai para docs/memoria-editorial/sondagem-fontes.json, no próprio branch.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sondar-fontes.yml'
+      - 'scripts/sondar_fontes.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sondar-fontes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: pip install --quiet requests beautifulsoup4
+
+      - name: Sondar
+        run: python scripts/sondar_fontes.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Gravar resultado no branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add docs/memoria-editorial/sondagem-fontes.json
+          git commit -m "Sondagem de fontes candidatas ($(date -u +%F))" || exit 0
+          git push origin "HEAD:${{ github.ref_name }}"
