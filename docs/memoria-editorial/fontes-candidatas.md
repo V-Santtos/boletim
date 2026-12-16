@@ -95,7 +95,7 @@ Ordenadas pela hierarquia da memória editorial: **primeiro onde a notícia nasc
 | Releases no GitHub | `github.com/<org>/<repo>/releases.atom` — Claude Code, Codex CLI, Gemini CLI, vLLM, Ollama, Transformers | 7–10 | onde a versão nasce. Notas curtas: servem de gatilho, não de matéria |
 | Status Claude / OpenAI | feeds de status (seção 3) | 15 / 27 | incidentes — Infra & Segurança |
 
-O **Figma Blog** tem feed (13 itens/30d), mas a matéria é montada no navegador e o `robots.txt` barra agentes de LLM. Use só o título do feed como sinal.
+O **Figma Blog** ficou de fora: a matéria é montada no navegador e o `robots.txt` barra agentes de LLM (seção 5).
 
 ### 4.3 Imprensa consolidada (EUA/Reino Unido) — confirmação e contexto (nível 3, novo)
 
@@ -103,16 +103,11 @@ O **Figma Blog** tem feed (13 itens/30d), mas a matéria é montada no navegador
 |---|---|---|---|
 | TechCrunch — IA | `techcrunch.com/category/artificial-intelligence/feed/` | 20 | lançamentos, rodadas de investimento |
 | MIT Technology Review — IA | `technologyreview.com/topic/artificial-intelligence/feed` | 10 | análise; texto abre |
-| Ars Technica — IA | `arstechnica.com/ai/feed/` | 20 | `robots.txt` barra `Claude-User` |
-| The Verge — IA | `theverge.com/rss/ai-artificial-intelligence/index.xml` | 10 | barra `Claude-User` e `ChatGPT-User` |
-| Wired — IA | `wired.com/feed/tag/ai/latest/rss` | 10 | barra `Claude-User` |
 | The Register — IA/ML | `theregister.com/software/ai_ml/headlines.atom` | 4 | tom crítico, segurança |
 | InfoQ — IA, ML e dados | `feed.infoq.com/ai-ml-data-eng/` | 15 | engenharia — Back-end |
-| The New Stack — IA | `thenewstack.io/feed/` | 26 | engenharia, infra — Back-end |
 | SiliconANGLE — IA | `siliconangle.com/category/ai/feed/` | 30 | mercado corporativo |
-| CNBC — Tecnologia | feed de busca da CNBC | 30 | mercado; barra agentes de LLM |
 
-**Sobre `robots.txt`:** Verge, Wired, Ars, CNBC, Folha e Núcleo não querem agentes de LLM lendo as matérias. Proposta: usar o **feed** delas (título, resumo, link) como sinal e confirmação, e escrever a matéria do Attlas a partir da fonte primária.
+**Decisão de 16/12/2026:** fonte cujo `robots.txt` barra `Claude-User` ou `ChatGPT-User` fica fora. Se o agente não pode ler a matéria, o Attlas não tem como resumi-la, e só o título não basta. As que saíram por isso estão na seção 5.
 
 ### 4.4 Mercado e dados (nível 4)
 
@@ -147,17 +142,16 @@ O **Figma Blog** tem feed (13 itens/30d), mas a matéria é montada no navegador
 
 | Fonte | Acesso | Observação |
 |---|---|---|
-| Olhar Digital | feed `olhardigital.com.br/feed/` | barra `ChatGPT-User` |
 | Canaltech — IA | o feed de IA está parado desde 07/2026; usar o geral `feeds2.feedburner.com/canaltechbr` filtrando `/inteligencia-artificial/` | |
 | Exame — IA | HTML `exame.com/inteligencia-artificial/` (sem feed) | texto abre |
-| Folha — Tec | feed `feeds.folha.uol.com.br/tec/rss091.xml` | barra agentes de LLM: só sinal |
-| Núcleo Jornalismo | feed `nucleo.jor.br/feed/` | barra agentes de LLM; bom para regulação de IA no Brasil |
 | Convergência Digital | feed `convergenciadigital.com.br/feed/` | telecom, regulação; texto curto no HTML |
 
 ## 5. Testadas e descartadas
 
 | Fonte | Motivo |
 |---|---|
+| The Verge, Wired, Ars Technica, CNBC, Folha, Núcleo, Figma Blog | `robots.txt` barra `Claude-User` e/ou `ChatGPT-User`: agente de LLM não pode ler a matéria |
+| The New Stack, Olhar Digital | `robots.txt` barra `ChatGPT-User` |
 | Reuters | 401 |
 | AP News | 403 |
 | Axios | 403 |
@@ -169,7 +163,7 @@ O **Figma Blog** tem feed (13 itens/30d), mas a matéria é montada no navegador
 | Meta AI Blog | 400 (alternativas na seção 3) |
 | Microsoft Source (IA), GitHub Blog (IA & ML), IEEE Spectrum | feed abre, matéria chega quase sem texto |
 | CB Insights, Stanford HAI, Menlo Ventures, LMArena, página do HF Papers | montadas no navegador, sem feed |
-| FTC, NIST, Comissão Europeia | feed 404 ou vazio. Regulação: acompanhar pela imprensa (Núcleo, The Register) |
+| FTC, NIST, Comissão Europeia | feed 404 ou vazio. Regulação: acompanhar pela imprensa (The Register, TechCrunch) |
 | Qwen blog, Z.ai | ver seção 3 |
 
 ## 6. Decisão pedida aos sócios
@@ -177,8 +171,8 @@ O **Figma Blog** tem feed (13 itens/30d), mas a matéria é montada no navegador
 1. Aprovar a **ordem de acesso** da seção 3 como regra da skill editorial.
 2. Escolher quais fontes das seções 4.1–4.7 entram no coletor. Sugestão inicial, por equilíbrio entre volume e relevância:
    - **Primárias:** Hugging Face, Mistral, NVIDIA Technical Blog, AWS ML, Google Research, Meta Engineering, Anthropic Engineering, DeepSeek, GitHub Changelog, Vercel, Chrome for Developers, Cloudflare, MCP, os dois status e as releases de Claude Code, Codex CLI e Gemini CLI.
-   - **Imprensa:** TechCrunch, MIT Technology Review, InfoQ e The New Stack.
+   - **Imprensa:** TechCrunch, MIT Technology Review, InfoQ e The Register.
    - **Mercado:** Crunchbase News, Epoch AI e SemiAnalysis.
    - **Análise:** Simon Willison, Latent Space e Interconnects.
    - **Descoberta:** HF Daily Papers.
-3. Decidir se a imprensa cujo `robots.txt` barra agentes de LLM entra só como sinal (proposta) ou fica de fora.
+3. ~~Decidir o que fazer com a imprensa cujo `robots.txt` barra agentes de LLM.~~ **Decidido em 16/12/2026:** fica de fora.
