@@ -1,6 +1,6 @@
 # Fontes do Attlas — sondagem de 16/12/2026
 
-**Status:** proposta. Pela regra da memória editorial, fonte nova só entra no coletor depois de aprovação explícita dos sócios. As **correções** das fontes que já existiam foram aplicadas (seção 2).
+**Status:** aprovado pelos sócios em 16/12/2026. As fontes da seção 6 estão ativas no coletor e as regras de acesso estão na skill editorial. As correções das fontes que já existiam estão na seção 2.
 
 ## 1. Método
 
