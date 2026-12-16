@@ -371,6 +371,15 @@ def diagnosticar(url: str) -> None:
     print(f"status {r.status_code} · final {r.url} · {r.headers.get('content-type')} · {len(r.content)} bytes")
     if not r.ok:
         return
+    tipo = r.headers.get("content-type", "")
+    if "markdown" in tipo or "text/plain" in tipo:
+        linhas = r.text.splitlines()
+        titulos = [l[:110] for l in linhas if l.startswith("#")]
+        print(f"markdown: {len(linhas)} linhas, {len(titulos)} títulos")
+        for l in titulos[:25]:
+            print(f"  {l}")
+        print("início:", " / ".join(l for l in linhas[:40] if l.strip())[:1500])
+        return
     sopa = BeautifulSoup(r.text, "html.parser")
     for link in sopa.find_all("link", rel="alternate"):
         print(f"alternate: {link.get('type')} {link.get('href')}")

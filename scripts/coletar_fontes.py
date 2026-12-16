@@ -360,7 +360,11 @@ def main() -> int:
         itens: list[Item] = []
         erros: list[str] = []
         estrategias = [("changelog", do_changelog)] if fonte.changelog else []
-        estrategias += [("feed", do_feed), ("html", do_html)]
+        estrategias += [("feed", do_feed)]
+        # Varredura genérica só com padrão de URL: sem ele, num changelog, ela recolhe o menu
+        # da documentação ("Overview", "Models"...) como se fosse notícia. Melhor falhar à vista.
+        if fonte.padrao or not fonte.changelog:
+            estrategias += [("html", do_html)]
         for estrategia, funcao in estrategias:
             try:
                 itens = funcao(s, fonte)
