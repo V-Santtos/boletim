@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-16T02:15:41+00:00",
+  "geradoEm": "2026-12-16T02:19:12+00:00",
   "janelaDias": 10,
   "itens": [
     {
@@ -249,7 +249,7 @@
       "link": "https://github.com/lostfnm/hotd0g",
       "data": "2026-12-15",
       "resumo": "<a href=\"https://news.ycombinator.com/item?id=50906571\">Comments</a>",
-      "imagem": "https://opengraph.githubassets.com/dcd4664c0052e4000c4c0776be0b44355594a38d7b6d2a6a635c91c5ab519b53/lostfnm/hotd0g",
+      "imagem": "https://opengraph.githubassets.com/95621d984eaf66b8762439e12e47da28ba9fdec1b660099e9cef6c3f7211a4d3/lostfnm/hotd0g",
       "imagemVerificada": true,
       "orientacaoImagem": "horizontal",
       "semImagemPropria": false
@@ -517,6 +517,18 @@
       "imagemVerificada": true,
       "orientacaoImagem": "horizontal",
       "semImagemPropria": false
+    },
+    {
+      "fonte": "OpenAI Developers",
+      "nivel": 1,
+      "titulo": "OpenAI Developers — December 11, 2026",
+      "link": "https://developers.openai.com/api/docs/changelog",
+      "data": "2026-12-11",
+      "resumo": "Feature · Model: gpt-6.3-astra · API: v1/responses · API: v1/chat/completions GPT-6.3 Astra is available in the Responses API and Chat Completions for complex coding, visual design, and research. In the Responses API, you can send audio directly and ask about speech or other sounds without transcribing the recording first. See how to migrate from GPT-6.2 Astra. · Feature · Model: gpt-6.3-astra · API: v1/responses Use the video understanding tool (videoread) in the Responses API to let GPT-6.3 Astra choose which parts of a video to inspect. It can revisit a segment to sample more frames or listen to the audio. · Feature · Model: gpt-6.3-astra · API: v1/responses Persistent reasoning is now in beta in the Responses API. Give GPT-6.3 Astra a goal and up to 24 hours per turn to use tools, check its work, and try another approach. · Feature · Model: gpt-6.3-astra-healthcare · Model: gpt-6.1-t",
+      "imagem": null,
+      "imagemVerificada": false,
+      "orientacaoImagem": null,
+      "semImagemPropria": true
     },
     {
       "fonte": "Google DeepMind",
@@ -915,6 +927,18 @@
       "semImagemPropria": false
     },
     {
+      "fonte": "OpenAI Developers",
+      "nivel": 1,
+      "titulo": "OpenAI Developers — December 6, 2026",
+      "link": "https://developers.openai.com/api/docs/changelog",
+      "data": "2026-12-06",
+      "resumo": "Update Released OpenAI Java SDK 5.0 with improved extensibility, updated runtime dependencies, a standalone Responses API package, and removal of retired APIs.",
+      "imagem": null,
+      "imagemVerificada": false,
+      "orientacaoImagem": null,
+      "semImagemPropria": true
+    },
+    {
       "fonte": "a16z",
       "nivel": 4,
       "titulo": "Investing in World Mechanics",
@@ -999,19 +1023,13 @@
       "semImagemPropria": false
     }
   ],
-  "fontesComFalha": [
-    {
-      "fonte": "OpenAI Developers",
-      "pagina": "https://developers.openai.com/api/docs/changelog",
-      "erros": []
-    }
-  ],
+  "fontesComFalha": [],
   "resumoPorFonte": {
     "Claude Platform": 7,
     "Anthropic": 3,
     "Claude": 12,
     "OpenAI": 12,
-    "OpenAI Developers": 0,
+    "OpenAI Developers": 2,
     "Google AI": 12,
     "Google DeepMind": 7,
     "Gemini API": 4,
