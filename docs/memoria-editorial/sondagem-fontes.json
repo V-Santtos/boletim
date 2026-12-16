@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-12-16T02:09:06+00:00",
+  "geradoEm": "2026-12-16T02:11:36+00:00",
   "resultados": [
     {
       "nome": "Claude (blog)",
       "categoria": "atual",
-      "pagina": "https://claude.com/blog",
+      "pagina": "https://claude.com/resources/articles",
       "paginaStatus": 200,
       "paginaPalavras": 308,
       "feed": "https://claude.com/resources/articles/rss.xml",
@@ -19,6 +19,191 @@
       "robotsBloqueia": [],
       "veredito": "pronta",
       "observacoes": []
+    },
+    {
+      "nome": "Anthropic News",
+      "categoria": "atual",
+      "pagina": "https://www.anthropic.com/news",
+      "paginaStatus": 200,
+      "paginaPalavras": 3913,
+      "feed": null,
+      "feedStatus": null,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": "https://www.anthropic.com/news/announcements",
+      "materiaStatus": 200,
+      "materiaPalavras": 3561,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "sem-feed",
+      "observacoes": [
+        "matéria abre com texto, mas não há feed: exige varredura do HTML"
+      ]
+    },
+    {
+      "nome": "Anthropic Engineering",
+      "categoria": "oficial",
+      "pagina": "https://www.anthropic.com/engineering",
+      "paginaStatus": 200,
+      "paginaPalavras": 6,
+      "feed": null,
+      "feedStatus": null,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": null,
+      "materiaStatus": null,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [],
+      "veredito": "fraca",
+      "observacoes": [
+        "listagem abre, mas sem feed e sem matéria legível no HTML"
+      ]
+    },
+    {
+      "nome": "Google DeepMind",
+      "categoria": "atual",
+      "pagina": "https://deepmind.google/blog/",
+      "paginaStatus": 200,
+      "paginaPalavras": 4,
+      "feed": "https://deepmind.google/blog/rss.xml",
+      "feedStatus": 200,
+      "feedItens": 100,
+      "itensUltimos30Dias": 14,
+      "maisRecente": "2026-12-15",
+      "materiaTeste": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "materiaStatus": 200,
+      "materiaPalavras": 1416,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "pronta",
+      "observacoes": []
+    },
+    {
+      "nome": "Sequoia",
+      "categoria": "atual",
+      "pagina": "https://www.sequoiacap.com/stories/",
+      "paginaStatus": 200,
+      "paginaPalavras": 526,
+      "feed": "https://www.sequoiacap.com/feed/",
+      "feedStatus": 200,
+      "feedItens": 50,
+      "itensUltimos30Dias": 6,
+      "maisRecente": "2026-12-10",
+      "materiaTeste": "https://www.sequoiacap.com/article/partnering-with-tacit-labs-advancing-the-scientific-frontier",
+      "materiaStatus": 200,
+      "materiaPalavras": 723,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "pronta",
+      "observacoes": []
+    },
+    {
+      "nome": "Status — Claude",
+      "categoria": "atual",
+      "pagina": "https://status.claude.com/",
+      "paginaStatus": 200,
+      "paginaPalavras": 155,
+      "feed": "https://status.claude.com/history.rss",
+      "feedStatus": 200,
+      "feedItens": 25,
+      "itensUltimos30Dias": 15,
+      "maisRecente": "2026-12-11",
+      "materiaTeste": "https://status.claude.com/incidents/ny2cxjf1b0hr",
+      "materiaStatus": 200,
+      "materiaPalavras": 46,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "so-feed",
+      "observacoes": [
+        "feed abre, mas a matéria não traz texto no HTML (paywall, bloqueio ou montada no cliente)"
+      ]
+    },
+    {
+      "nome": "Status — OpenAI",
+      "categoria": "atual",
+      "pagina": "https://status.openai.com/",
+      "paginaStatus": 200,
+      "paginaPalavras": 197,
+      "feed": "https://status.openai.com/feed.rss",
+      "feedStatus": 200,
+      "feedItens": 100,
+      "itensUltimos30Dias": 27,
+      "maisRecente": "2026-12-16",
+      "materiaTeste": "https://status.openai.com//incidents/01M9XP3AVEKE64AMNNWTR9T4TC",
+      "materiaStatus": 200,
+      "materiaPalavras": 138,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "so-feed",
+      "observacoes": [
+        "feed abre, mas a matéria não traz texto no HTML (paywall, bloqueio ou montada no cliente)"
+      ]
+    },
+    {
+      "nome": "Boris Cherny (blog)",
+      "categoria": "atual",
+      "pagina": "https://borischerny.com/",
+      "paginaStatus": 200,
+      "paginaPalavras": 273,
+      "feed": null,
+      "feedStatus": null,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": "https://borischerny.com/management,/product/2026/09/19/I-am-often-wrong.html",
+      "materiaStatus": 200,
+      "materiaPalavras": 367,
+      "ogImage": false,
+      "robotsBloqueia": [],
+      "veredito": "sem-feed",
+      "observacoes": [
+        "matéria abre com texto, mas não há feed: exige varredura do HTML"
+      ]
+    },
+    {
+      "nome": "Qwen (blog)",
+      "categoria": "oficial",
+      "pagina": "https://qwenlm.github.io/blog/",
+      "paginaStatus": 200,
+      "paginaPalavras": 85,
+      "feed": "https://qwenlm.github.io/blog/index.xml",
+      "feedStatus": 200,
+      "feedItens": 44,
+      "itensUltimos30Dias": 0,
+      "maisRecente": "2025-09-23",
+      "materiaTeste": "https://qwenlm.github.io/blog/qwen3guard/",
+      "materiaStatus": 200,
+      "materiaPalavras": 687,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "pronta",
+      "observacoes": [
+        "feed parado há mais de 60 dias"
+      ]
+    },
+    {
+      "nome": "Z.ai — release notes",
+      "categoria": "oficial",
+      "pagina": "https://docs.z.ai/release-notes/new-released",
+      "paginaStatus": 200,
+      "paginaPalavras": 547,
+      "feed": null,
+      "feedStatus": null,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": null,
+      "materiaStatus": null,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [],
+      "veredito": "fraca",
+      "observacoes": [
+        "listagem abre, mas sem feed e sem matéria legível no HTML"
+      ]
     },
     {
       "nome": "OpenAI Developers changelog",
@@ -387,7 +572,7 @@
       "maisRecente": "2026-12-15",
       "materiaTeste": "https://www.apple.com/newsroom/2026/12/apple-music-introduces-selfie-sing/",
       "materiaStatus": 200,
-      "materiaPalavras": 1861,
+      "materiaPalavras": 1855,
       "ogImage": true,
       "robotsBloqueia": [],
       "veredito": "pronta",
@@ -399,9 +584,9 @@
       "pagina": "https://developers.googleblog.com/",
       "paginaStatus": 200,
       "paginaPalavras": 676,
-      "feed": null,
-      "feedStatus": null,
-      "feedItens": 0,
+      "feed": "https://developers.googleblog.com/rss/",
+      "feedStatus": 200,
+      "feedItens": 20,
       "itensUltimos30Dias": 0,
       "maisRecente": null,
       "materiaTeste": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
@@ -409,10 +594,8 @@
       "materiaPalavras": 517,
       "ogImage": true,
       "robotsBloqueia": [],
-      "veredito": "sem-feed",
-      "observacoes": [
-        "matéria abre com texto, mas não há feed: exige varredura do HTML"
-      ]
+      "veredito": "pronta",
+      "observacoes": []
     },
     {
       "nome": "Google Research Blog",
@@ -420,20 +603,18 @@
       "pagina": "https://research.google/blog/",
       "paginaStatus": 200,
       "paginaPalavras": 534,
-      "feed": null,
-      "feedStatus": null,
-      "feedItens": 0,
-      "itensUltimos30Dias": 0,
-      "maisRecente": null,
-      "materiaTeste": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "feed": "https://research.google/blog/rss/",
+      "feedStatus": 200,
+      "feedItens": 100,
+      "itensUltimos30Dias": 10,
+      "maisRecente": "2026-12-15",
+      "materiaTeste": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
       "materiaStatus": 200,
-      "materiaPalavras": 1671,
+      "materiaPalavras": 6261,
       "ogImage": true,
       "robotsBloqueia": [],
-      "veredito": "sem-feed",
-      "observacoes": [
-        "matéria abre com texto, mas não há feed: exige varredura do HTML"
-      ]
+      "veredito": "pronta",
+      "observacoes": []
     },
     {
       "nome": "Chrome for Developers",
@@ -441,20 +622,18 @@
       "pagina": "https://developer.chrome.com/blog",
       "paginaStatus": 200,
       "paginaPalavras": 4,
-      "feed": null,
-      "feedStatus": null,
-      "feedItens": 0,
-      "itensUltimos30Dias": 0,
-      "maisRecente": null,
-      "materiaTeste": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "feed": "https://developer.chrome.com/static/blog/feed.xml",
+      "feedStatus": 200,
+      "feedItens": 10,
+      "itensUltimos30Dias": 6,
+      "maisRecente": "2026-12-11",
+      "materiaTeste": "https://developer.chrome.com/blog/d3d12-video-encoding?hl=en",
       "materiaStatus": 200,
-      "materiaPalavras": 2377,
+      "materiaPalavras": 1174,
       "ogImage": true,
       "robotsBloqueia": [],
-      "veredito": "sem-feed",
-      "observacoes": [
-        "matéria abre com texto, mas não há feed: exige varredura do HTML"
-      ]
+      "veredito": "pronta",
+      "observacoes": []
     },
     {
       "nome": "GitHub Blog — IA & ML",
@@ -1184,7 +1363,7 @@
       "categoria": "imprensa",
       "pagina": "https://www.infoq.com/ai-ml-data-eng/",
       "paginaStatus": 200,
-      "paginaPalavras": 920,
+      "paginaPalavras": 953,
       "feed": "https://feed.infoq.com/ai-ml-data-eng/",
       "feedStatus": 200,
       "feedItens": 15,
@@ -1192,7 +1371,7 @@
       "maisRecente": "2026-12-15",
       "materiaTeste": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "materiaStatus": 200,
-      "materiaPalavras": 559,
+      "materiaPalavras": 569,
       "ogImage": true,
       "robotsBloqueia": [],
       "veredito": "pronta",
@@ -1260,6 +1439,119 @@
       "veredito": "pronta",
       "observacoes": [
         "robots.txt barra Claude-User, ChatGPT-User"
+      ]
+    },
+    {
+      "nome": "AP News — IA",
+      "categoria": "imprensa",
+      "pagina": "https://apnews.com/hub/artificial-intelligence",
+      "paginaStatus": 403,
+      "paginaPalavras": 0,
+      "feed": null,
+      "feedStatus": null,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": null,
+      "materiaStatus": null,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [],
+      "veredito": "bloqueada",
+      "observacoes": [
+        "página respondeu 403"
+      ]
+    },
+    {
+      "nome": "New York Times — Tecnologia",
+      "categoria": "imprensa",
+      "pagina": "https://www.nytimes.com/section/technology",
+      "paginaStatus": 403,
+      "paginaPalavras": 0,
+      "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+      "feedStatus": 200,
+      "feedItens": 20,
+      "itensUltimos30Dias": 20,
+      "maisRecente": "2026-12-15",
+      "materiaTeste": "https://www.nytimes.com/2026/12/15/business/general-motors-sterling-anderson-mary-barra.html",
+      "materiaStatus": 403,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [
+        "Claude-User",
+        "ChatGPT-User"
+      ],
+      "veredito": "so-feed",
+      "observacoes": [
+        "feed abre, mas a matéria não traz texto no HTML (paywall, bloqueio ou montada no cliente)",
+        "robots.txt barra Claude-User, ChatGPT-User"
+      ]
+    },
+    {
+      "nome": "Bloomberg — Tecnologia",
+      "categoria": "imprensa",
+      "pagina": "https://www.bloomberg.com/technology",
+      "paginaStatus": 403,
+      "paginaPalavras": 0,
+      "feed": "https://feeds.bloomberg.com/technology/news.rss",
+      "feedStatus": 200,
+      "feedItens": 20,
+      "itensUltimos30Dias": 20,
+      "maisRecente": "2026-12-16",
+      "materiaTeste": "https://www.bloomberg.com/news/articles/2026-12-16/japan-unicorn-s-80-valuation-cut-is-a-lesson-in-the-power-of-ai",
+      "materiaStatus": 403,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [
+        "Claude-User",
+        "ChatGPT-User"
+      ],
+      "veredito": "so-feed",
+      "observacoes": [
+        "feed abre, mas a matéria não traz texto no HTML (paywall, bloqueio ou montada no cliente)",
+        "robots.txt barra Claude-User, ChatGPT-User"
+      ]
+    },
+    {
+      "nome": "Fortune — IA",
+      "categoria": "imprensa",
+      "pagina": "https://fortune.com/section/artificial-intelligence/",
+      "paginaStatus": 200,
+      "paginaPalavras": 111,
+      "feed": "https://fortune.com/section/artificial-intelligence/feed/",
+      "feedStatus": 404,
+      "feedItens": 0,
+      "itensUltimos30Dias": 0,
+      "maisRecente": null,
+      "materiaTeste": "https://fortune.com/section/artificial-intelligence/page/100/",
+      "materiaStatus": 200,
+      "materiaPalavras": 109,
+      "ogImage": true,
+      "robotsBloqueia": [],
+      "veredito": "fraca",
+      "observacoes": [
+        "listagem abre, mas sem feed e sem matéria legível no HTML"
+      ]
+    },
+    {
+      "nome": "The Information",
+      "categoria": "imprensa",
+      "pagina": "https://www.theinformation.com/",
+      "paginaStatus": 403,
+      "paginaPalavras": 0,
+      "feed": "https://www.theinformation.com/feed",
+      "feedStatus": 200,
+      "feedItens": 20,
+      "itensUltimos30Dias": 20,
+      "maisRecente": "2026-12-16",
+      "materiaTeste": "https://www.theinformation.com/articles/tiktoks-china-ties-back-spotlight",
+      "materiaStatus": 403,
+      "materiaPalavras": 0,
+      "ogImage": false,
+      "robotsBloqueia": [],
+      "veredito": "so-feed",
+      "observacoes": [
+        "feed abre, mas a matéria não traz texto no HTML (paywall, bloqueio ou montada no cliente)"
       ]
     },
     {
@@ -1486,23 +1778,21 @@
     {
       "nome": "Import AI (Jack Clark)",
       "categoria": "analise",
-      "pagina": "https://importai.substack.com/",
-      "paginaStatus": 403,
-      "paginaPalavras": 0,
-      "feed": "https://importai.substack.com/feed",
-      "feedStatus": 403,
-      "feedItens": 0,
-      "itensUltimos30Dias": 0,
-      "maisRecente": null,
-      "materiaTeste": null,
-      "materiaStatus": null,
-      "materiaPalavras": 0,
-      "ogImage": false,
+      "pagina": "https://jack-clark.net/",
+      "paginaStatus": 200,
+      "paginaPalavras": 27942,
+      "feed": "https://jack-clark.net/feed/",
+      "feedStatus": 200,
+      "feedItens": 10,
+      "itensUltimos30Dias": 4,
+      "maisRecente": "2026-12-07",
+      "materiaTeste": "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/",
+      "materiaStatus": 200,
+      "materiaPalavras": 2199,
+      "ogImage": true,
       "robotsBloqueia": [],
-      "veredito": "bloqueada",
-      "observacoes": [
-        "página respondeu 403"
-      ]
+      "veredito": "pronta",
+      "observacoes": []
     },
     {
       "nome": "One Useful Thing (Ethan Mollick)",
@@ -1752,18 +2042,20 @@
       "pagina": "https://canaltech.com.br/inteligencia-artificial/",
       "paginaStatus": 200,
       "paginaPalavras": 14,
-      "feed": "https://feeds2.feedburner.com/canaltechbr",
+      "feed": "https://canaltech.com.br/rss/inteligencia-artificial/",
       "feedStatus": 200,
       "feedItens": 50,
-      "itensUltimos30Dias": 50,
-      "maisRecente": "2026-12-16",
-      "materiaTeste": "https://canaltech.com.br/entretenimento/paolla-oliveira-estrela-suspense-sensual-na-netflix-em-janeiro-conheca/",
+      "itensUltimos30Dias": 0,
+      "maisRecente": "2026-07-12",
+      "materiaTeste": "https://canaltech.com.br/inteligencia-artificial/8-prompts-para-conversar-com-voz-no-chatgpt/",
       "materiaStatus": 200,
-      "materiaPalavras": 387,
+      "materiaPalavras": 607,
       "ogImage": true,
       "robotsBloqueia": [],
       "veredito": "pronta",
-      "observacoes": []
+      "observacoes": [
+        "feed parado há mais de 60 dias"
+      ]
     },
     {
       "nome": "Exame — IA",
@@ -1771,8 +2063,8 @@
       "pagina": "https://exame.com/inteligencia-artificial/",
       "paginaStatus": 200,
       "paginaPalavras": 500,
-      "feed": null,
-      "feedStatus": null,
+      "feed": "https://exame.com/inteligencia-artificial/feed/",
+      "feedStatus": 404,
       "feedItens": 0,
       "itensUltimos30Dias": 0,
       "maisRecente": null,
