@@ -44,3 +44,10 @@ Nenhuma observação está ativa até ser aprovada e transferida para a skill ed
 - **Impacto para o Attlas:** o arquivo lista as matérias de todas as edições juntas, e o React usa o id como chave. Ids repetidos entre edições podem casar a matéria errada em busca, filtro ou navegação sequencial.
 - **Regra proposta:** derivar o id da data da edição, por exemplo `ed-2026-09-17-01`, em vez de uma faixa numérica escolhida a cada semana. A edição de 17/09 usa `mat-201` só para não ampliar a colisão; as duas anteriores seguem conflitando entre si e precisam de correção.
 - **Decisão:** pendente
+
+## 2026-12-16 — Ordem de acesso às fontes e novas fontes candidatas
+
+- **Evidência:** sondagem de 106 fontes a partir do runner (`docs/memoria-editorial/fontes-candidatas.md`, dados em `sondagem-fontes.json`). Três fontes do coletor voltavam vazias porque as páginas mudaram de endereço ou passaram a ser montadas no navegador (Claude, OpenAI Developers, Gemini API). As três voltaram lendo feed ou a versão Markdown (`.md`) que as próprias docs publicam para LLMs. X/Twitter e sites montados no navegador seguem ilegíveis.
+- **Impacto para o Attlas:** a lista de fontes estava concentrada em OpenAI, Anthropic e Google, além de contexto de mercado. A sondagem achou 57 fontes prontas (feed e texto legível), entre laboratórios, ferramentas, imprensa americana, análise independente, mercado e Brasil.
+- **Regra proposta:** (1) acessar fontes nesta ordem: feed RSS/Atom → versão Markdown/`llms.txt` → API pública → HTML com padrão de URL; nunca X/Twitter, e sim o canal oficial onde o anúncio também sai. (2) Fonte cujo `robots.txt` barra `Claude-User` ou `ChatGPT-User` não entra: se o agente não pode ler a matéria, não há como resumi-la (decidido pelo sócio em 16/12/2026). (3) Criar o nível "imprensa consolidada e análise independente" entre o canal oficial e o contexto de mercado.
+- **Decisão:** aprovada em 16/12/2026. Transferida para a skill editorial (seções "Ampliação aprovada" e "Regras de acesso às fontes"); as fontes estão ativas em `scripts/coletar_fontes.py`.

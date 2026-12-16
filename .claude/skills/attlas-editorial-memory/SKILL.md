@@ -35,6 +35,24 @@ Não inventar fatos. Quando uma informação não puder ser confirmada, omitir o
 
 Novas fontes devem ser incluídas na memória somente após aprovação explícita dos sócios.
 
+### Ampliação aprovada em 16/12/2026
+
+Aprovada pelos sócios a partir da sondagem de 106 fontes (`docs/memoria-editorial/fontes-candidatas.md`). Os endereços exatos estão em `scripts/coletar_fontes.py`.
+
+- **Primárias — laboratórios:** Hugging Face, Mistral AI, Microsoft Research, NVIDIA Technical Blog, AWS Machine Learning, Google Research, Engineering at Meta, Anthropic Engineering, changelog da DeepSeek.
+- **Primárias — ferramentas:** GitHub Changelog, Vercel, Chrome for Developers, Cloudflare, Model Context Protocol, páginas de status da Claude e da OpenAI, releases estáveis de Claude Code, Codex CLI e Gemini CLI.
+- **Imprensa e análise (novo nível 3, entre o canal oficial e o contexto de mercado):** TechCrunch, MIT Technology Review, InfoQ, The Register, Simon Willison, Latent Space, Interconnects, Import AI; no Brasil, Exame e Canaltech.
+- **Mercado e dados (nível 4):** Crunchbase News, Epoch AI, SemiAnalysis.
+- **Descoberta (nível 5):** Hugging Face Daily Papers.
+
+Imprensa confirma e contextualiza; não substitui o anúncio oficial. Quando a matéria se apoia só nela, `notasRevisao` diz isso.
+
+### Regras de acesso às fontes (aprovadas em 16/12/2026)
+
+1. **Ordem de acesso:** feed RSS/Atom → versão Markdown da documentação (`.md` no fim da URL ou `llms.txt`) → API pública → HTML da listagem com padrão de URL. Nunca X/Twitter: use o canal oficial onde o anúncio também sai.
+2. **`robots.txt`:** fonte cujo `robots.txt` barra `Claude-User` ou `ChatGPT-User` não entra no Attlas. Se o agente não pode ler a matéria, não há como resumi-la. O coletor descarta esses links sozinho, inclusive os que chegam pelo Hacker News.
+3. **Escreva a partir do texto, não do resumo:** o coletor grava o texto da matéria (campo `texto` da coleta). Matéria sem texto legível é omitida e registrada em `fontesIndisponiveis`.
+
 ## Classificação
 
 Áreas:
