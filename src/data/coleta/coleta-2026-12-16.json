@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-16T02:13:43+00:00",
+  "geradoEm": "2026-12-16T02:15:41+00:00",
   "janelaDias": 10,
   "itens": [
     {
@@ -249,7 +249,7 @@
       "link": "https://github.com/lostfnm/hotd0g",
       "data": "2026-12-15",
       "resumo": "<a href=\"https://news.ycombinator.com/item?id=50906571\">Comments</a>",
-      "imagem": "https://opengraph.githubassets.com/cc17c1450d9a3c8206ad68b056228d36f7bcc721347dcfd07b175fb05c2678cd/lostfnm/hotd0g",
+      "imagem": "https://opengraph.githubassets.com/dcd4664c0052e4000c4c0776be0b44355594a38d7b6d2a6a635c91c5ab519b53/lostfnm/hotd0g",
       "imagemVerificada": true,
       "orientacaoImagem": "horizontal",
       "semImagemPropria": false
@@ -915,150 +915,6 @@
       "semImagemPropria": false
     },
     {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Overview Get started with the OpenAI API",
-      "link": "https://developers.openai.com/api/docs",
-      "data": null,
-      "resumo": "Explore guides, API docs, and examples for the OpenAI API.",
-      "imagem": "https://developers.openai.com/og/api/docs.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Models Explore models and compare capabilities",
-      "link": "https://developers.openai.com/api/docs/models",
-      "data": null,
-      "resumo": "Explore all available models on the OpenAI Platform.",
-      "imagem": "https://developers.openai.com/og/api/docs/models.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Agents Build persistent agents on hosted infrastructure",
-      "link": "https://developers.openai.com/api/docs/guides/agents",
-      "data": null,
-      "resumo": "Compare the Agents API, Agents SDK, and Responses API, then choose the guide for your application.",
-      "imagem": "https://developers.openai.com/og/api/docs/guides/agents.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Tools Connect models to tools and data",
-      "link": "https://developers.openai.com/api/docs/guides/tools",
-      "data": null,
-      "resumo": "Use powerful tools like remote MCP servers, or built-in tools like web search and file search to extend the model's capabilities.",
-      "imagem": "https://developers.openai.com/og/api/docs/guides/tools.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Audio & voice Build speech and realtime voice experiences",
-      "link": "https://developers.openai.com/api/docs/guides/audio",
-      "data": null,
-      "resumo": "Start with GPT-Live for conversational voice, or choose an API for another audio task.",
-      "imagem": "https://developers.openai.com/og/api/docs/guides/audio.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Production Deploy and scale your API integrations",
-      "link": "https://developers.openai.com/api/docs/guides/production-best-practices",
-      "data": null,
-      "resumo": "Explore best practices for transitioning your AI projects from prototype to production, including scaling, security, and cost management.",
-      "imagem": "https://developers.openai.com/og/api/docs/guides/production-best-practices.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Training Build practical skills with guided API training",
-      "link": "https://developers.openai.com/api/training",
-      "data": null,
-      "resumo": "Learn how to use the OpenAI API in your applications.",
-      "imagem": "https://developers.openai.com/og/api/training.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "API reference Explore endpoints, parameters, and responses",
-      "link": "https://developers.openai.com/api/reference/overview",
-      "data": null,
-      "resumo": null,
-      "imagem": "https://developers.openai.com/og/api/reference/overview.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Plugins Extend ChatGPT and Codex",
-      "link": "https://developers.openai.com/plugins",
-      "data": null,
-      "resumo": "Learn to build plugins for ChatGPT and Codex with skills, MCP servers, and optional UI. Explore developer guides for authentication, testing, and publishing.",
-      "imagem": "https://developers.openai.com/og/plugins.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Sign in with ChatGPT Apps powered by your user's ChatGPT plan",
-      "link": "https://developers.openai.com/siwc",
-      "data": null,
-      "resumo": "Let users sign in with ChatGPT and use their ChatGPT plan for eligible AI requests in your app.",
-      "imagem": "https://developers.openai.com/open-graph.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Commerce Build commerce flows in ChatGPT",
-      "link": "https://developers.openai.com/commerce",
-      "data": null,
-      "resumo": "Help customers discover your offerings, compare options, and buy or book where supported.",
-      "imagem": "https://developers.openai.com/commerce-og-card.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
-      "fonte": "OpenAI Developers",
-      "nivel": 1,
-      "titulo": "Agent Access Allow verified ChatGPT browser visits to your website",
-      "link": "https://developers.openai.com/commerce/agent-access",
-      "data": null,
-      "resumo": "Help prevent unintended blocks of verified ChatGPT browser visits.",
-      "imagem": "https://developers.openai.com/commerce-og-card.png",
-      "imagemVerificada": true,
-      "orientacaoImagem": "horizontal",
-      "semImagemPropria": false
-    },
-    {
       "fonte": "a16z",
       "nivel": 4,
       "titulo": "Investing in World Mechanics",
@@ -1143,13 +999,19 @@
       "semImagemPropria": false
     }
   ],
-  "fontesComFalha": [],
+  "fontesComFalha": [
+    {
+      "fonte": "OpenAI Developers",
+      "pagina": "https://developers.openai.com/api/docs/changelog",
+      "erros": []
+    }
+  ],
   "resumoPorFonte": {
     "Claude Platform": 7,
     "Anthropic": 3,
     "Claude": 12,
     "OpenAI": 12,
-    "OpenAI Developers": 12,
+    "OpenAI Developers": 0,
     "Google AI": 12,
     "Google DeepMind": 7,
     "Gemini API": 4,
