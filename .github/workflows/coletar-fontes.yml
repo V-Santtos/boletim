@@ -76,5 +76,7 @@ jobs:
             echo 'Nada mudou na coleta.'
           else
             git commit -m "Coleta de fontes de $(date -u +%d/%m/%Y)"
-            git push
+            # Outro workflow (publicação, sondagem) pode ter gravado no branch durante a coleta.
+            git pull --no-rebase --no-edit origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
