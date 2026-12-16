@@ -226,17 +226,35 @@ def titulo_changelog(fonte: Fonte, ano: int, mes: int, dia: int) -> str:
     return f"{fonte.nome} — {NOMES_MES[mes]} {dia}, {ano}"
 
 
+RE_MES_ANO = re.compile(r"^(" + "|".join(MESES_EN) + r"),?\s+(20\d{2})$")
+RE_MES_CURTO = re.compile(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2})$")
+MESES_CURTOS = {n[:3]: m for n, m in MESES_EN.items()}
+
+
 def do_changelog_markdown(s: requests.Session, fonte: Fonte) -> list[Item]:
     """
-    Lê a versão Markdown do changelog: cada título (## ou ###) com data abre uma entrada,
-    que vai até o próximo título do mesmo nível ou acima.
+    Lê a versão Markdown do changelog. Cada título (##, ### ou ####) com data abre uma entrada,
+    que vai até o próximo título do mesmo nível ou acima. Dois formatos de data:
+      - completo no título: '## December 15, 2026' (Claude, Gemini) ou '## 2026-12-14';
+      - mês no título de cima e dia embaixo: '## December, 2026' › '### Dec 11' (OpenAI).
+    Entradas do mesmo dia viram um item só, como na leitura do HTML.
     """
     linhas = buscar(s, fonte.markdown).splitlines()
     titulos = [(n, len(m.group(1)), m.group(2)) for n, l in enumerate(linhas)
                if (m := re.match(r"^(#{2,4})\s+(.+?)\s*$", l))]
-    itens: list[Item] = []
+    por_dia: dict[str, Item] = {}
+    ano_corrente: int | None = None
     for i, (n, nivel, texto) in enumerate(titulos):
-        data = data_de_titulo(texto)
+        ancora = re.search(r"\{#([^}]+)\}", texto)
+        texto_limpo = re.sub(r"\s*\{#[^}]+\}", "", texto).strip()
+        if (mes_ano := RE_MES_ANO.match(texto_limpo)):
+            ano_corrente = int(mes_ano.group(2))
+            continue
+        data = data_de_titulo(texto_limpo)
+        # Só se aponta para uma âncora que a página de fato tem: a explícita, ou o título completo.
+        slug = ancora.group(1) if ancora else re.sub(r"[^a-z0-9]+", "-", texto_limpo.lower()).strip("-") if data else None
+        if not data and ano_corrente and (curto := RE_MES_CURTO.match(texto_limpo)):
+            data = (ano_corrente, MESES_CURTOS[curto.group(1)[:3]], int(curto.group(2)))
         if not data:
             continue
         fim = next((m for m, nv, _ in titulos[i + 1:] if nv <= nivel), len(linhas))
@@ -246,14 +264,16 @@ def do_changelog_markdown(s: requests.Session, fonte: Fonte) -> list[Item]:
         corpo = re.sub(r"[*_`]{1,3}", "", corpo).strip()
         if not corpo:
             continue
-        ancora = re.search(r"\{#([^}]+)\}", texto)
-        texto_limpo = re.sub(r"\s*\{#[^}]+\}", "", texto)
-        slug = ancora.group(1) if ancora else re.sub(r"[^a-z0-9]+", "-", texto_limpo.lower()).strip("-")
         ano, mes, dia = data
-        itens.append(Item(fonte.nome, fonte.nivel, titulo_changelog(fonte, ano, mes, dia),
-                          f"{fonte.pagina}#{slug}", f"{ano}-{mes:02d}-{dia:02d}", corpo[:900],
-                          semImagemPropria=True))
-    return itens
+        chave = f"{ano}-{mes:02d}-{dia:02d}"
+        if chave in por_dia:
+            anterior = por_dia[chave]
+            anterior.resumo = f"{anterior.resumo} · {corpo}"[:900]
+            continue
+        por_dia[chave] = Item(fonte.nome, fonte.nivel, titulo_changelog(fonte, ano, mes, dia),
+                              f"{fonte.pagina}#{slug}" if slug else fonte.pagina, chave, corpo[:900],
+                              semImagemPropria=True)
+    return list(por_dia.values())
 
 
 def do_changelog(s: requests.Session, fonte: Fonte) -> list[Item]:

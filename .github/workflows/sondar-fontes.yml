@@ -45,3 +45,12 @@ jobs:
             https://developers.openai.com/llms.txt \
             https://docs.z.ai/release-notes/new-released.md \
             https://aistudio.google.com/docs/changelog.md
+
+      - name: Gravar resultado no branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add docs/memoria-editorial/sondagem-fontes.json
+          git commit -m "Sondagem de fontes candidatas ($(date -u +%F))" || exit 0
+          git pull --no-rebase --no-edit origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
