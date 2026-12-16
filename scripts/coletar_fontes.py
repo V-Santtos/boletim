@@ -103,7 +103,7 @@ FONTES = [
           feed="https://aws.amazon.com/blogs/machine-learning/feed/", teto=6),
     Fonte("Google Research", "https://research.google/blog/", feed="https://research.google/blog/rss/", teto=6),
     Fonte("Engineering at Meta", "https://engineering.fb.com/", feed="https://engineering.fb.com/feed/", teto=6),
-    Fonte("Anthropic Engineering", "https://www.anthropic.com/engineering", padrao=r"/engineering/[a-z0-9-]+$"),
+    Fonte("Anthropic Engineering", "https://www.anthropic.com/engineering", padrao=r"/research/[a-z0-9-]+$"),
     Fonte("DeepSeek API", "https://api-docs.deepseek.com/updates/", changelog=True),
     # Primárias: ferramentas e plataformas.
     Fonte("GitHub Changelog", "https://github.blog/changelog/", feed="https://github.blog/changelog/feed/", teto=8),
